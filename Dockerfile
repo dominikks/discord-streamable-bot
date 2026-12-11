@@ -27,7 +27,7 @@ COPY --chown=discordbot:discordbot --from=builder /app/target/x86_64-unknown-lin
 
 ############################################################
 ### Stage 3: Final image
-FROM gcr.io/distroless/cc:latest@sha256:e8343d4a7da8bb210df0c3ea29de38bbadbba6c773bed0cd8bde506fca3a5c44
+FROM gcr.io/distroless/cc:latest@sha256:d3060f1f46d2e4b2e11b5dfc1244df4402ec9f3e3cc2ecca5eae6bd1ee76890a
 LABEL maintainer="dominik@kus.software"
 
 COPY --from=composer /etc/passwd /etc/
