@@ -16,7 +16,7 @@ RUN cargo build --release
 
 ############################################################
 ### Stage 2: Compose
-FROM debian:stable-slim@sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab AS composer
+FROM debian:stable-slim@sha256:09afc6087a444deec19abd798c3329eb75ced50e45e37455e4fe638ef4bc84db AS composer
 
 RUN groupadd --gid 1000 discordbot \
   && useradd -u 1000 --system --gid 1000 discordbot \
@@ -27,7 +27,7 @@ COPY --chown=discordbot:discordbot --from=builder /app/target/x86_64-unknown-lin
 
 ############################################################
 ### Stage 3: Final image
-FROM gcr.io/distroless/cc:latest@sha256:e8343d4a7da8bb210df0c3ea29de38bbadbba6c773bed0cd8bde506fca3a5c44
+FROM gcr.io/distroless/cc:latest@sha256:d3060f1f46d2e4b2e11b5dfc1244df4402ec9f3e3cc2ecca5eae6bd1ee76890a
 LABEL maintainer="dominik@kus.software"
 
 COPY --from=composer /etc/passwd /etc/
